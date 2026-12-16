@@ -204,3 +204,16 @@ export function tassel(x, y, length, color) {
   return line(x, y, x, y + length, '#3a2d1c', { 'stroke-width': 2 }) +
     path(`M${x - 5} ${y + length} L${x + 5} ${y + length} L${x + 3} ${y + length + 12} L${x - 3} ${y + length + 12} Z`, color);
 }
+
+/** Two alternative drawings, the second hidden: the right panel swaps them by patch. */
+export function variants(id, leftMarkup, rightMarkup) {
+  return group({ id: `${id}-a` }, leftMarkup) + group({ id: `${id}-b`, style: 'display:none' }, rightMarkup);
+}
+
+/** The patch entries that swap a `variants(id, ...)` pair in the right panel. */
+export function swapPatch(id) {
+  return [
+    { sel: `#${id}-a`, attr: 'style', to: 'display:none' },
+    { sel: `#${id}-b`, attr: 'style', to: 'display:inline' },
+  ];
+}
