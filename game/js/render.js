@@ -47,6 +47,8 @@ export function doodleMarkup(scene) {
   const x = (scene.doodle.x * PANEL_W).toFixed(1);
   const y = (scene.doodle.y * PANEL_H).toFixed(1);
   return `<g data-doodle="${scene.id}" class="doodle-mark" transform="translate(${x} ${y})" opacity="0.8">` +
+    // A generous invisible hit area: the doodle is small and hidden, so a click near it must count as a safe find.
+    `<circle r="18" fill="none" pointer-events="all"/>` +
     `<path d="M-11 -2 q11 13 22 0" fill="none" stroke="#F2B233" stroke-width="2.4" stroke-linecap="round"/>` +
     `<circle cx="-5" cy="-7" r="2" fill="#F2B233"/>` +
     `<path d="M3 -8 q5 -4 9 0" fill="none" stroke="#F2B233" stroke-width="2" stroke-linecap="round"/>` +
@@ -157,7 +159,7 @@ function crackFor(x, y, length, seed) {
       py += Math.sin(a) * (len / steps);
       pts.push(`L${px.toFixed(1)} ${py.toFixed(1)}`);
     }
-    lines.push(`<path d="${pts.join(' ')}" fill="none" stroke="#f3e9d2" stroke-opacity="${depth === 0 ? 0.85 : 0.5}" stroke-width="${depth === 0 ? 2.2 : 1.1}" stroke-linecap="round"/>`);
+    lines.push(`<path d="${pts.join(' ')}" fill="none" stroke="#E4572E" stroke-opacity="${depth === 0 ? 0.9 : 0.55}" stroke-width="${depth === 0 ? 2.4 : 1.2}" stroke-linecap="round"/>`);
     if (depth < 2) for (let b = 0; b < 2; b++) grow(px, py, len * (0.4 + rnd() * 0.2), a + (rnd() - 0.5) * 2.4, depth + 1);
   };
   grow(x, y, length, Math.atan2(300 - y, 380 - x), 0);

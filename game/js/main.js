@@ -107,7 +107,10 @@ function exposeDevApi() {
       const scene = sceneById(spec.scene);
       if (!scene) throw new Error(`no scene ${spec.scene}`);
       if (typeof spec.shards === 'number') {
-        save.shards = SCENES.flatMap((s) => s.diffs.map((d) => d.id)).slice(0, spec.shards);
+        // Every earlier mirror's shards, then this mirror's finds so far: the count
+        // matches the story progress a player would really have at this point.
+        const before = SCENES.slice(0, SCENES.indexOf(scene)).flatMap((s) => s.diffs.map((d) => d.id));
+        save.shards = [...before, ...(spec.found ?? [])].slice(0, spec.shards);
         save.scene = Object.fromEntries(SCENES.map((s, i) => [s.id, { best: 0, stars: i < spec.sealedScenes ? 3 : 0, clear: i < spec.sealedScenes }]));
       }
       state.mode = 'story';
@@ -131,7 +134,7 @@ function exposeDevApi() {
       updateHud();
       updateTools();
       for (const t of spec.toasts ?? []) toast({ duration: 60000, ...t });
-      if (spec.popup) scorePopup(spec.popup.x, spec.popup.y, spec.popup.label);
+      if (spec.popup) scorePopup(spec.popup.x, spec.popup.y, spec.popup.label, spec.popup.hold ?? true);
       if (spec.drawer) useDrawer();
       if (spec.loupe) stageLoupe(spec.loupe.side ?? 'left', spec.loupe.x, spec.loupe.y);
     },

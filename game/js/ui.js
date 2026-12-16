@@ -490,15 +490,15 @@ export function toast({ text, kind = '', big = false, duration = 2600 }) {
   setTimeout(() => node.remove(), duration);
 }
 
-/** A small "+500" that floats up from a found marker. */
-export function scorePopup(x, y, label) {
+/** A small "+500" that floats up from a found marker. `hold` keeps it for a screenshot. */
+export function scorePopup(x, y, label, hold = false) {
   const node = document.createElement('div');
-  node.className = 'score-pop';
+  node.className = hold ? 'score-pop held' : 'score-pop';
   node.textContent = label;
   node.style.left = `${x}px`;
   node.style.top = `${y}px`;
   $('stage').append(node);
-  setTimeout(() => node.remove(), 900);
+  if (!hold) setTimeout(() => node.remove(), 900);
 }
 
 // ---- drawer and notebook ----

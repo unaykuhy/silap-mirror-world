@@ -674,6 +674,7 @@ html, body {
   z-index: 60;
   animation: scoreFloat 0.9s ease-out forwards;
 }
+.score-pop.held { animation: none; transform: translate(-50%, -18px); opacity: 1; }
 @keyframes scoreFloat {
   from { opacity: 0; transform: translate(-50%, 0) scale(0.8); }
   20% { opacity: 1; transform: translate(-50%, -8px) scale(1.12); }
