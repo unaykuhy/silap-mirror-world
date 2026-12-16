@@ -133,6 +133,23 @@ html, body {
 #remaining { border-color: rgba(242, 178, 51, 0.7); }
 #remaining-value { color: var(--found); font-size: 30px; min-width: 30px; text-align: center; }
 
+/* The three glass shards of a mirror: one breaks for every wrong click. */
+#strikes { gap: 10px; border-color: rgba(228, 87, 46, 0.45); }
+.strike-set { display: flex; align-items: center; gap: 5px; }
+.strike-shard {
+  width: 13px;
+  height: 17px;
+  fill: rgba(228, 87, 46, 0.14);
+  stroke: rgba(228, 87, 46, 0.55);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+  transition: fill 0.2s ease, stroke 0.2s ease;
+}
+.strike-shard.broken { fill: var(--error); stroke: #ffb59d; filter: drop-shadow(0 0 4px rgba(228, 87, 46, 0.7)); }
+.strike-shard.hidden { display: none; }
+.strike-value { font-size: 18px; color: var(--muted); min-width: 30px; text-align: center; }
+#strikes.danger .strike-value { color: var(--error); }
+
 .hud-right { display: flex; align-items: center; gap: 22px; }
 .stat { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; min-width: 84px; }
 .stat-label {

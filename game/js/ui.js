@@ -441,6 +441,15 @@ export function updateHud() {
   timer.classList.toggle('danger', state.modeInfo?.timer && state.timeLeft <= 30);
   const remaining = state.activeDiffs.length - state.found.length;
   $('remaining-value').textContent = String(Math.max(0, remaining));
+  // One shard breaks per strike; Relaxed has no strikes at all.
+  const maxStrikes = state.modeInfo?.strikes ?? 3;
+  const endless = !Number.isFinite(maxStrikes);
+  $('strikes').querySelectorAll('.strike-shard').forEach((shard, i) => {
+    shard.classList.toggle('hidden', endless || i >= maxStrikes);
+    shard.classList.toggle('broken', i < state.strikes);
+  });
+  $('strikes-value').textContent = endless ? '∞' : `${state.strikes}/${maxStrikes}`;
+  $('strikes').classList.toggle('danger', !endless && state.strikes >= maxStrikes - 1);
   $('score').textContent = state.score.toLocaleString('en-US');
   $('combo').textContent = `${state.combo} ×${multiplierFor(state.combo)}`;
   $('combo').classList.toggle('hot', state.combo >= 3);
