@@ -231,6 +231,27 @@ export default {
     parts.push(text(676,494,'WINNER',{fill:C.magenta,'font-family':'Consolas, monospace','font-size':12,'text-anchor':'middle'}));
     for(let i=0;i<5;i++)parts.push(star(632+i*22,526,9,C.yellow));
 
+
+    // --- density pass 2: foreground frame, bunting, shelves, clutter ---
+    for(let i=0;i<24;i++){const x=16+i*32;parts.push(polygon(`${x},0 ${x+16},0 ${x+8},26`,[C.magenta,C.cyan,C.yellow,C.purple][i%4],{opacity:.92}));}
+    for(const sx of [8,612]){
+      parts.push(rect(sx,150,140,10,[C.magenta,C.cyan,C.yellow,C.purple][0],{rx:3,opacity:.95}));
+      parts.push(rect(sx,262,140,10,[C.magenta,C.cyan,C.yellow,C.purple][1],{rx:3,opacity:.95}));
+      for(let i=0;i<5;i++){const x=sx+16+i*27;
+        parts.push(rect(x,112,20,38,[C.magenta,C.cyan,C.yellow,C.purple][i%4],{rx:3}));
+        parts.push(circle(x+10,104,9,[C.magenta,C.cyan,C.yellow,C.purple][(i+1)%4]));
+        parts.push(rect(x,224,20,38,[C.magenta,C.cyan,C.yellow,C.purple][(i+2)%4],{rx:3}));
+        parts.push(circle(x+10,216,9,[C.magenta,C.cyan,C.yellow,C.purple][(i+3)%4]));}}
+    for(let i=0;i<40;i++){const x=18+((i*71)%724),y=520+((i*29)%66);
+      parts.push(ellipse(x,y,17,7,[C.magenta,C.cyan,C.yellow,C.purple][i%4],{opacity:.55}));}
+    for(const [x,y] of [[70,560],[690,560],[380,578]]){
+      parts.push(rect(x-52,y-26,104,52,[C.magenta,C.cyan,C.yellow,C.purple][3],{rx:7,opacity:.92}));
+      parts.push(rect(x-52,y-26,104,14,[C.magenta,C.cyan,C.yellow,C.purple][0],{rx:7}));
+      parts.push(circle(x-26,y+8,10,[C.magenta,C.cyan,C.yellow,C.purple][1]));parts.push(circle(x+2,y+8,10,[C.magenta,C.cyan,C.yellow,C.purple][2]));parts.push(circle(x+30,y+8,10,[C.magenta,C.cyan,C.yellow,C.purple][0]));}
+    parts.push(rect(300,8,160,30,[C.magenta,C.cyan,C.yellow,C.purple][3],{rx:15,opacity:.95}));
+    parts.push(text(380,29,'ARCADE',{fill:'#1A1426','font-family':'Georgia, serif','font-size':15,'text-anchor':'middle','letter-spacing':3,'font-weight':'bold'}));
+    for(let i=0;i<18;i++){const x=26+i*42;parts.push(circle(x,492+((i%2)*12),6,[C.magenta,C.cyan,C.yellow,C.purple][i%4],{opacity:.9}));}
+
     return parts.join('');
   },
 
