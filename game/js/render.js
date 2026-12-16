@@ -41,13 +41,25 @@ function rightSelector(sel) {
   return sel.replace(/#([A-Za-z0-9_-]+)/g, '#$1-r');
 }
 
+/** Jahil's hidden doodle, drawn small at the scene's doodle spot; a safe click, never a strike. */
+export function doodleMarkup(scene) {
+  if (!scene.doodle) return '';
+  const x = (scene.doodle.x * PANEL_W).toFixed(1);
+  const y = (scene.doodle.y * PANEL_H).toFixed(1);
+  return `<g data-doodle="${scene.id}" class="doodle-mark" transform="translate(${x} ${y})" opacity="0.8">` +
+    `<path d="M-11 -2 q11 13 22 0" fill="none" stroke="#F2B233" stroke-width="2.4" stroke-linecap="round"/>` +
+    `<circle cx="-5" cy="-7" r="2" fill="#F2B233"/>` +
+    `<path d="M3 -8 q5 -4 9 0" fill="none" stroke="#F2B233" stroke-width="2" stroke-linecap="round"/>` +
+    `<path d="M-8 -10 l-3 -5 M8 -10 l3 -5" fill="none" stroke="#F2B233" stroke-width="1.6" stroke-linecap="round"/></g>`;
+}
+
 /**
  * Build both panels for a scene.
  * Returns { left, right, diffs } where left/right are <svg> elements and each diff
  * carries `data-diff` on the elements it changes, in both panels.
  */
 export function prepareScene(scene, { mirrored = false } = {}) {
-  const base = toSvg(scene.build());
+  const base = toSvg(scene.build() + doodleMarkup(scene));
   const other = base.cloneNode(true);
   renameIds(other, '-r');
 
