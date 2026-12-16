@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SILAP: The World Behind the Mirror</title>
+<meta name="description" content="A hand-drawn spot-the-difference storybook: ten mirrored worlds, 118 differences, five modes, six tools. Find what Jahil changed, seal the mirror, collect the shards.">
+<meta name="author" content="Kaca of Cermin Silap">
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<div id="viewport">
+  <div id="stage" data-screen="title" data-mode="story">
+
+    <header id="hud">
+      <div class="hud-left">
+        <svg id="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M14 4h30l6 6v44l-6 6H14l-6-6V10z" fill="#1a1206" stroke="#C9A227" stroke-width="3"/>
+          <path d="M20 10h20l5 5v34l-5 5H20l-5-5V15z" fill="#2c2340"/>
+          <path d="M24 16l8 12-8 12" fill="none" stroke="#F3E9D2" stroke-width="3" stroke-linecap="round"/>
+          <path d="M40 16l-8 12 8 12" fill="none" stroke="#F3E9D2" stroke-width="3" stroke-linecap="round"/>
+          <path d="M8 2l6 8-4 5" fill="none" stroke="#E4572E" stroke-width="2"/>
+        </svg>
+        <div class="hud-title">
+          <div id="scene-kicker">SILAP</div>
+          <div id="scene-title">The World Behind the Mirror</div>
+        </div>
+      </div>
+      <div class="hud-center">
+        <div id="timer" class="pill" title="Time left">
+          <span class="pill-label">Time</span>
+          <span id="timer-value">3:00</span>
+        </div>
+        <div id="remaining" class="pill" title="Differences left">
+          <span id="remaining-value">10</span>
+          <span class="pill-label">left</span>
+        </div>
+      </div>
+      <div class="hud-right">
+        <div class="stat"><span class="stat-label">Score</span><span id="score" class="stat-value">0</span></div>
+        <div class="stat"><span class="stat-label">Combo</span><span id="combo" class="stat-value">0 ×1</span></div>
+        <div class="stat"><span class="stat-label">Accuracy</span><span id="accuracy" class="stat-value">100%</span></div>
+        <div class="stat"><span class="stat-label">Shards</span><span id="shards" class="stat-value">0/118</span></div>
+      </div>
+    </header>
+
+    <main id="screens">
+      <section id="screen-title" class="screen"></section>
+      <section id="screen-map" class="screen"></section>
+      <section id="screen-play" class="screen">
+        <div id="play-area">
+          <div class="panel-wrap" id="wrap-left">
+            <svg class="panel" id="panel-left" viewBox="0 0 760 600" role="img" aria-label="Left reflection"></svg>
+            <svg class="markers" id="markers-left" viewBox="0 0 760 600" aria-hidden="true"></svg>
+          </div>
+          <div id="spine" aria-hidden="true">
+            <div class="spine-glass"></div>
+            <div class="spine-glyph">S</div>
+          </div>
+          <div class="panel-wrap" id="wrap-right">
+            <svg class="panel" id="panel-right" viewBox="0 0 760 600" role="img" aria-label="Right reflection"></svg>
+            <svg class="markers" id="markers-right" viewBox="0 0 760 600" aria-hidden="true"></svg>
+          </div>
+        </div>
+      </section>
+      <section id="screen-gallery" class="screen"></section>
+      <section id="screen-about" class="screen"></section>
+      <section id="screen-ending" class="screen"></section>
+    </main>
+
+    <footer id="toolbar">
+      <div class="tool-row" id="tool-row"></div>
+      <div class="action-row" id="action-row"></div>
+      <div class="drawer-row">
+        <div id="drawer" class="drawer hidden"></div>
+        <div id="notebook" class="notebook hidden"></div>
+      </div>
+    </footer>
+
+    <div id="overlays">
+      <div id="overlay-pause" class="overlay hidden"></div>
+      <div id="overlay-result" class="overlay hidden"></div>
+      <div id="overlay-fail" class="overlay hidden"></div>
+      <div id="toasts" aria-live="polite"></div>
+      <div id="loupe" class="hidden"><svg id="loupe-svg" viewBox="0 0 160 160"></svg><div class="loupe-rim"></div></div>
+      <div id="cursor-mark" class="hidden"></div>
+    </div>
+
+    <div id="help-overlay" class="overlay hidden"></div>
+  </div>
+</div>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
