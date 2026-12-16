@@ -355,7 +355,7 @@ function syncSwitches() {
   const save = loadSave();
   document.querySelectorAll('#settings-list .switch').forEach((sw) => {
     const key = sw.getAttribute('data-setting');
-    const on = key === 'mute' ? save.settings.mute : save.settings[key];
+    const on = key === 'mute' ? !save.settings.mute : save.settings[key];
     sw.classList.toggle('on', Boolean(on));
   });
 }

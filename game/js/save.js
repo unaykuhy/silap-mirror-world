@@ -13,7 +13,7 @@ export function defaultSave() {
     doodles: [],
     cards: [],
     ach: [],
-    settings: { mute: false, reducedMotion: false, highContrast: false, colorblind: false, largeText: false, eventsOff: false },
+    settings: { mute: false, reducedMotion: true, highContrast: true, colorblind: true, largeText: true, eventsOff: true },
     daily: {},
     mode: { blitzBest: 0 },
     ngplus: false,
