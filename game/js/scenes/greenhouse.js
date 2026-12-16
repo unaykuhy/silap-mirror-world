@@ -1,6 +1,6 @@
 // World 2 · The Butterfly Greenhouse -- a glass dome at dawn, dew, koi and a very smug snail.
 import {
-  rect, circle, ellipse, line, path, polygon, group, dotTexture, star, butterfly, lantern, variants, swapPatch,
+  rect, circle, ellipse, line, path, polygon, text, group, dotTexture, star, butterfly, lantern, variants, swapPatch,
 } from '../props.js';
 
 const C = {
@@ -202,6 +202,30 @@ export default {
     parts.push(star(486, 82, 5, '#F7EDD8', { opacity: 0.8 }));
     parts.push(star(210, 84, 4, '#F7EDD8', { opacity: 0.7 }));
     parts.push(star(700, 70, 4, '#F7EDD8', { opacity: 0.6 }));
+
+
+    // --- density pass: benches, pots, blooms everywhere ---
+    for(const bx of [36,250,470]){
+      parts.push(rect(bx,404,210,14,C.iron,{rx:3}));
+      parts.push(rect(bx+12,418,10,42,C.iron));parts.push(rect(bx+188,418,10,42,C.iron));
+      for(let i=0;i<5;i++){const x=bx+26+i*40;
+        parts.push(path(`M${x-13} 404 h26 l-4 24 h-18 z`,i%2?C.terra:C.terraDark,{stroke:C.ink,'stroke-width':1.4}));
+        for(let j=0;j<5;j++)parts.push(ellipse(x-12+j*6,388-((j%2)*10),5,13,j%2?C.leaf:C.leafLight,{transform:`rotate(${-36+j*18} ${x-12+j*6} 400)`}));
+        parts.push(circle(x,372,6,[C.bloom,C.sun,'#F2F0E6'][i%3],{stroke:C.ink,'stroke-width':1.1}));}}
+    for(let i=0;i<46;i++){const x=24+((i*83)%712),y=470+((i*37)%104);
+      parts.push(ellipse(x,y,7,12,i%3?C.leaf:C.emerald,{opacity:.9,transform:`rotate(${((i*29)%70)-35} ${x} ${y})`}));
+      if(i%3===0)parts.push(circle(x,y-12,5,[C.bloom,C.sun,'#FFFFFF'][i%3],{stroke:C.ink,'stroke-width':.9}));}
+    for(const [x,y,s,col] of [[150,210,15,'#E86A8A'],[300,150,12,'#F2C14E'],[520,240,14,'#7FB8E8'],[668,300,12,'#B48AE8'],[210,320,11,'#F2997A']])
+      parts.push(group({class:'anim-sway'},ellipse(x-9,y,11,7,col,{transform:`rotate(-32 ${x-9} ${y})`})+ellipse(x+9,y,11,7,col,{transform:`rotate(32 ${x+9} ${y})`})+rect(x-2,y-8,4,16,C.ink,{rx:2})));
+    for(const x of [60,180,420,600,712]){
+      parts.push(line(x,26,x,86,C.ink,{'stroke-width':1.6}));
+      parts.push(path(`M${x-16} 86 q16 26 32 0 z`,C.terra,{stroke:C.ink,'stroke-width':1.5}));
+      for(let j=0;j<6;j++)parts.push(path(`M${x} 92 q${-18+j*7} ${26+((j%3)*12)} ${-24+j*9} ${44+((j%2)*16)}`,'none',{stroke:j%2?C.leaf:C.leafLight,'stroke-width':3,'stroke-linecap':'round'}));}
+    parts.push(rect(330,470,100,54,C.iron,{rx:5}));
+    parts.push(text(380,494,'SEEDS',{fill:C.sun,'font-family':'Georgia, serif','font-size':13,'text-anchor':'middle'}));
+    for(let i=0;i<4;i++)parts.push(rect(342+i*22,502,15,15,[C.bloom,C.sun,C.leafLight,C.terra][i],{rx:2}));
+    parts.push(ellipse(120,548,66,18,C.pond,{opacity:.75}));parts.push(ellipse(650,552,74,19,C.pond,{opacity:.75}));
+    for(const [x,y] of [[100,546],[142,552],[626,550],[676,556]])parts.push(ellipse(x,y,15,6,C.leafLight,{stroke:C.emerald,'stroke-width':1.2}));
 
     return parts.join('');
   },

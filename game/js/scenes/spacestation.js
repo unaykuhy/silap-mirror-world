@@ -222,6 +222,27 @@ export default {
     // drifting dust motes
     for (let i = 0; i < 12; i++) p.push(circle(rnd() * 760, 340 + rnd() * 60, 1.4, C.cream, { opacity: 0.25 }));
 
+
+    // --- density pass: pipes, panels, crates, cables ---
+    for(let i=0;i<90;i++){const x=(i*101)%752+4,y=(i*47)%290+6;p.push(circle(x,y,i%8===0?2.2:1.2,C.white,{opacity:.4+((i%5)*.13)}));}
+    for(const y of [18,300]){p.push(rect(0,y,760,14,C.metalDark));for(let i=0;i<16;i++)p.push(circle(24+i*48,y+7,4,C.metal,{stroke:C.ink,'stroke-width':1}));}
+    for(const x of [18,726]){p.push(rect(x,0,16,330,C.metalDark));for(let i=0;i<7;i++)p.push(circle(x+8,26+i*46,4,C.cyan,{opacity:.85}));}
+    p.push(path('M40 330 q120 44 250 12 t300 -8 t150 22','none',{stroke:C.orange,'stroke-width':7,'stroke-linecap':'round',opacity:.9}));
+    p.push(path('M30 356 q160 38 330 8 t370 4','none',{stroke:C.cyanDark,'stroke-width':6,'stroke-linecap':'round',opacity:.9}));
+    for(const [x,y,w,col] of [[52,382,120,C.cyan],[196,382,96,C.green],[452,382,110,C.yellow],[586,382,124,C.orange]]){
+      p.push(rect(x,y,w,64,C.panel,{rx:5,stroke:C.metal,'stroke-width':2}));
+      for(let r=0;r<3;r++)p.push(rect(x+10,y+10+r*17,w-20-((r*23)%40),7,col,{opacity:.75,rx:2}));}
+    for(const [x,y] of [[86,520],[196,536],[560,526],[664,514]]){
+      p.push(rect(x,y,74,52,C.panelLight,{rx:4,stroke:C.metal,'stroke-width':2}));
+      p.push(line(x,y+26,x+74,y+26,C.metalDark,{'stroke-width':3}));
+      p.push(rect(x+24,y+8,26,12,C.orange,{rx:2}));}
+    for(let i=0;i<24;i++){const x=28+((i*61)%706),y=470+((i*31)%108);p.push(circle(x,y,4,[C.cyan,C.green,C.yellow,C.red][i%4],{opacity:.95}));}
+    p.push(rect(316,486,128,78,C.panel,{rx:6,stroke:C.cyan,'stroke-width':2}));
+    p.push(text(380,512,'AIRLOCK 7',{fill:C.cyan,'font-family':'Consolas, monospace','font-size':13,'text-anchor':'middle'}));
+    p.push(circle(380,540,15,'none',{stroke:C.yellow,'stroke-width':4}));
+    for(let i=0;i<4;i++)p.push(line(380,525,380,555,C.yellow,{'stroke-width':3,transform:`rotate(${i*45} 380 540)`}));
+    p.push(path('M120 120 q60 90 30 180 M640 90 q-50 110 -16 210','none',{stroke:C.metal,'stroke-width':5,opacity:.65}));
+
     return p.join('');
   },
 

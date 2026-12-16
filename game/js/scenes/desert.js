@@ -231,6 +231,32 @@ export default {
     p.push(polygon('342 448 362 448 366 470 338 470', C.brass, { stroke: C.ink, 'stroke-width': 1.4 }));
     p.push(ellipse(352, 459, 5, 7, C.fireCore, { opacity: 0.9 }));
 
+
+    // --- density pass: a whole camp under a crowded sky ---
+    for(let i=0;i<110;i++){const x=(i*97)%752+4,y=(i*53)%300+8;p.push(circle(x,y,i%7===0?2.4:1.3,C.star,{opacity:.45+((i%5)*.12)}));}
+    for(const [x,y] of [[90,70],[250,44],[470,86],[650,52],[700,150],[150,160]])p.push(star(x,y,7,C.star,{opacity:.9}));
+    for(const cx of [44,690]){
+      p.push(rect(cx,330,26,150,C.teal,{rx:13,stroke:C.ink,'stroke-width':2}));
+      p.push(path(`M${cx} 386 q-34 4 -30 -38`, 'none',{stroke:C.teal,'stroke-width':17,'stroke-linecap':'round'}));
+      p.push(path(`M${cx+26} 406 q34 4 30 -44`,'none',{stroke:C.teal,'stroke-width':17,'stroke-linecap':'round'}));
+      p.push(circle(cx+13,322,8,'#E86A8A',{stroke:C.ink,'stroke-width':1.4}));}
+    for(let i=0;i<26;i++){const x=20+((i*89)%720),y=486+((i*43)%96);
+      p.push(ellipse(x,y,16+((i%4)*6),8+((i%3)*3),i%2?C.sandDark:C.brick,{opacity:.9}));
+      if(i%4===0)p.push(path(`M${x} ${y-6} q4 -18 12 -24 M${x} ${y-6} q-6 -16 -14 -20`,'none',{stroke:C.teal,'stroke-width':3,'stroke-linecap':'round'}));}
+    p.push(polygon('86,470 196,470 141,382',C.tent,{stroke:C.ink,'stroke-width':2}));
+    p.push(polygon('122,470 160,470 141,414',C.tentDark));
+    p.push(line(141,382,141,470,C.ink,{'stroke-width':2}));
+    for(let i=0;i<7;i++)p.push(circle(100+i*14,452,4,C.fireCore,{opacity:.95}));
+    p.push(rect(560,452,92,58,C.brick,{rx:4,stroke:C.ink,'stroke-width':2}));
+    p.push(line(560,481,652,481,C.brickDark,{'stroke-width':3}));p.push(line(606,452,606,510,C.brickDark,{'stroke-width':3}));
+    p.push(text(606,442,'SUPPLIES',{fill:C.cream,'font-family':'Georgia, serif','font-size':10,'text-anchor':'middle'}));
+    for(const [x,y] of [[300,520],[452,540],[220,556]]){
+      p.push(ellipse(x,y,44,12,C.ink,{opacity:.55}));
+      for(let j=0;j<6;j++)p.push(path(`M${x-34+j*13} ${y} q7 -${26+((j%3)*12)} 14 0 z`,j%2?C.fire:C.fireCore,{opacity:.95}));}
+    p.push(path('M0 600 Q190 520 380 566 T760 548 L760 600 Z',C.sandDark,{opacity:.65}));
+    p.push(path('M0 600 Q240 548 470 580 T760 574 L760 600 Z',C.sand,{opacity:.8}));
+    for(let i=0;i<16;i++)p.push(ellipse(36+i*46,574+((i%3)*8),18,4,C.sandLight,{opacity:.7}));
+
     return p.join('');
   },
 
