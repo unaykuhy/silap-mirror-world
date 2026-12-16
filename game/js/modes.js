@@ -257,8 +257,10 @@ bus.on('time-up', () => bus.emit('scene-failed', { reason: 'time' }));
 
 bus.on('ui-action', ({ action, mode, sceneId }) => {
   if (action === 'start-mode') startMode(mode);
+  else if (action === 'open-title') showScreen('title');
   else if (action === 'open-map') showScreen('map');
   else if (action === 'open-gallery') showScreen('gallery');
+  else if (action === 'open-about') showScreen('about');
   else if (action === 'open-scene') {
     startRun(state.mode === 'relaxed' ? 'relaxed' : 'story', [{ sceneId, condition: 'clear' }]);
   } else if (action === 'restart') retryScene();

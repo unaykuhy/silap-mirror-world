@@ -124,6 +124,13 @@ export function refreshTitle() {
 
 // ---- mirror map ----
 
+/** The small navigation row shared by the map, the cabinet and the About page. */
+function screenNav(current) {
+  const items = [['title', 'Title'], ['map', 'Mirror Map'], ['gallery', 'Glass Cabinet'], ['about', 'About']];
+  return `<div class="screen-nav">${items.filter(([id]) => id !== current)
+    .map(([id, label]) => `<button class="nav-btn" data-nav="${id}">${label}</button>`).join('')}</div>`;
+}
+
 function buildMap() {
   const save = loadSave();
   const sealed = Object.values(save.scene).filter((s) => s.clear).length;
@@ -133,6 +140,7 @@ function buildMap() {
       <h2>The Mirror Map</h2>
       <div class="map-summary">Sealed <b>${sealed}/10</b> · Stars <b>${stars}/30</b> · Shards <b>${save.shards.length}/118</b></div>
     </div>
+    ${screenNav('map')}
     <div class="map-grid">
       ${SCENES.map((scene) => {
         const rec = save.scene[scene.id] ?? { best: 0, stars: 0, clear: false };
@@ -174,6 +182,7 @@ function buildGallery() {
       <h2>The Glass Cabinet</h2>
       <div class="gallery-tabs">${GALLERY_TABS.map(([id, label]) => `<button class="tab-btn${id === galleryTab ? ' active' : ''}" data-tab="${id}">${label}</button>`).join('')}</div>
     </div>
+    ${screenNav('gallery')}
     <div class="gallery-body" id="gallery-body"></div>`;
   $('screen-gallery').querySelectorAll('.tab-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -283,7 +292,8 @@ function buildAbout() {
       <h3>Version</h3>
       <p>SILAP v1.0 · save format v1 · runs offline in a desktop browser.</p>
     </div>
-  </div>`;
+  </div>
+  ${screenNav('about')}`;
   syncSwitches();
   $('screen-about').querySelectorAll('.switch').forEach((sw) => {
     const flip = () => {
@@ -649,6 +659,14 @@ export function openHelp() {
 export function initUI() {
   buildTitle();
   buildToolbar();
+  // One delegated listener serves the navigation rows rebuilt with each screen.
+  document.addEventListener('click', (event) => {
+    const btn = event.target instanceof Element ? event.target.closest('.nav-btn') : null;
+    if (!btn) return;
+    sfx.click();
+    const target = btn.getAttribute('data-nav');
+    act(target === 'title' ? 'open-title' : target === 'map' ? 'open-map' : target === 'gallery' ? 'open-gallery' : 'open-about');
+  });
   bus.on('toast', (data) => toast(data));
   bus.on('diff-found', ({ diff, gain, combo }) => {
     const side = 'left';

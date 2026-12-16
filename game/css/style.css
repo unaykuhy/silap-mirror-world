@@ -476,6 +476,14 @@ html, body {
 /* ---- map screen ---- */
 
 #screen-map { height: 100%; padding: 22px 40px; }
+.screen-nav { display: flex; gap: 10px; margin: 0 0 14px; }
+.nav-btn {
+  height: 34px; padding: 0 16px; border-radius: 17px; cursor: pointer;
+  border: 1px solid rgba(201, 162, 39, 0.4); background: rgba(20, 18, 14, 0.6);
+  color: var(--paper); font-family: var(--hud-label); font-size: 12px;
+  letter-spacing: 0.1em; text-transform: uppercase;
+}
+.nav-btn:hover, .nav-btn:focus-visible { border-color: var(--brass); color: var(--found); }
 .map-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 14px; }
 .map-head h2 { margin: 0; font-family: var(--story); font-size: 30px; font-weight: normal; }
 .map-head .map-summary { font-family: var(--hud-label); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }

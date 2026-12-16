@@ -125,7 +125,7 @@ export default {
     // warning light, top-right: yellow, then red (K05)
     p.push(rect(664, 112, 44, 34, C.panelLight, { rx: 4, stroke: C.ink, 'stroke-width': 1.6 }));
     p.push(ellipse(686, 128, 12, 9, C.yellow, { id: 's10-warning', stroke: C.ink, 'stroke-width': 1.4 }));
-    p.push(ellipse(686, 128, 24, 16, C.yellow, { opacity: 0.16, class: 'anim-flicker' }));
+    p.push(ellipse(686, 128, 24, 16, C.yellow, { id: 's10-warning-glow', opacity: 0.16, class: 'anim-flicker' }));
 
     // hanging cables from the ceiling: one curved, one straight (K07)
     p.push(group({ id: 's10-cable-a' },

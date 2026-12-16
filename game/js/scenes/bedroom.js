@@ -76,7 +76,7 @@ export default {
     p.push(rect(604, 62, 120, 134, C.night, { rx: 2 }));
     p.push(circle(700, 96, 26, C.moonLight));
     p.push(circle(712, 88, 22, C.night));
-    p.push(circle(668, 120, 2.4, C.cream) + circle(684, 150, 2, C.cream) + group({ id: 's9-star-2' }, circle(650, 142, 2.6, C.cream)));
+    p.push(circle(668, 120, 2.4, C.cream) + group({ id: 's9-star-2' }, circle(650, 142, 2.6, C.cream)));
     p.push(rect(660, 62, 6, 134, C.woodDark) + rect(604, 124, 120, 6, C.woodDark));
     p.push(rect(590, 204, 148, 12, C.woodLight, { rx: 2 }));
     p.push(path('M604 206 q60 22 120 0', 'none', { stroke: C.moon, 'stroke-width': 4, opacity: 0.35 }));
@@ -107,11 +107,11 @@ export default {
     p.push(rect(76, 352, 104, 50, C.woodDark, { rx: 2 }));
     p.push(circle(128, 377, 4, C.cream));
     p.push(group({ id: 's9-clock-a' }, alarmClock(128, 184, 44,
-      line(128, 184, 128, 158, C.ink, { 'stroke-width': 4, 'stroke-linecap': 'round' }) +
-      line(128, 184, 150, 184, C.ink, { 'stroke-width': 3, 'stroke-linecap': 'round' }))));
+      line(128, 184, 128, 152, C.ink, { 'stroke-width': 3, 'stroke-linecap': 'round' }) +
+      line(128, 184, 116, 205, C.ink, { 'stroke-width': 4, 'stroke-linecap': 'round' }))));
     p.push(group({ id: 's9-clock-b', style: 'display:none' }, alarmClock(128, 184, 44,
-      line(128, 184, 128, 206, C.ink, { 'stroke-width': 4, 'stroke-linecap': 'round' }) +
-      line(128, 184, 110, 170, C.ink, { 'stroke-width': 3, 'stroke-linecap': 'round' }))));
+      line(128, 184, 128, 152, C.ink, { 'stroke-width': 3, 'stroke-linecap': 'round' }) +
+      line(128, 184, 107, 196, C.ink, { 'stroke-width': 4, 'stroke-linecap': 'round' }))));
 
     // the great bed
     p.push(rect(196, 118, 372, 322, C.wood, { rx: 8, stroke: C.ink, 'stroke-width': 2.5 }));

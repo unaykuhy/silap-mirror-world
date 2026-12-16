@@ -119,7 +119,7 @@ export default {
       ellipse(x, 40, 5, 9, C.cream, { opacity: 0.5 }) +
       rect(x - 5, 54, 10, 4, C.woodDark, { rx: 1 });
     p.push(lampion(210, C.red) + lampion(250, C.yellow));
-    p.push(group({ id: 's8-lantern3' }, lampion(170, C.blue)));
+    p.push(group({ id: 's8-lantern3', style: 'display:none' }, lampion(170, C.blue)));
 
     // big gear, top-left, four teeth then five (K01)
     p.push(group({ id: 's8-gear-a' }, gear(90, 110, 50, 4, C.machine, { class: 'anim-slow-spin' })));
@@ -215,7 +215,7 @@ export default {
     p.push(ellipse(300, 548, 36, 12, C.redDark, { stroke: C.ink, 'stroke-width': 1.6 }));
     p.push(path('M268 516 l64 24 M332 516 l-64 24', 'none', { stroke: C.cream, 'stroke-width': 2, opacity: 0.7 }));
     p.push(line(282, 496, 264, 470, C.wood, { 'stroke-width': 4, 'stroke-linecap': 'round' }));
-    p.push(group({ id: 's8-stick-2' }, line(318, 496, 336, 470, C.wood, { 'stroke-width': 4, 'stroke-linecap': 'round' })));
+    p.push(group({ id: 's8-stick-2', style: 'display:none' }, line(318, 496, 336, 470, C.wood, { 'stroke-width': 4, 'stroke-linecap': 'round' })));
 
     // rocking horse, with a tail then without (K12)
     p.push(rockingHorse(608, 470, 62));
@@ -241,14 +241,14 @@ export default {
     { id: 'S8-K01', kind: 'CONTENT', x: 0.118, y: 0.183, title: 'the big gear', note: 'The gear had four teeth; now it has five.', patch: [{ sel: '#s8-gear-a', attr: 'style', to: 'display:none' }, { sel: '#s8-gear-b', attr: 'style', to: 'display:inline' }] },
     { id: 'S8-K02', kind: 'COLOR', x: 0.839, y: 0.203, title: 'a panel light', note: 'One light on the control panel turned from red to green.', patch: [{ sel: '#s8-panel-light', attr: 'fill', to: C.green }] },
     { id: 'S8-K03', kind: 'POSITION', x: 0.30, y: 0.55, title: 'the conveyor order', note: 'The bear and the car traded places on the belt.', patch: [{ sel: '#s8-order-a', attr: 'style', to: 'display:none' }, { sel: '#s8-order-b', attr: 'style', to: 'display:inline' }] },
-    { id: 'S8-K04', kind: 'CONTENT', x: 0.221, y: 0.067, title: 'the lanterns', note: 'Two paper lanterns became three.', patch: [{ sel: '#s8-lantern3', attr: 'style', to: 'display:none' }] },
+    { id: 'S8-K04', kind: 'CONTENT', x: 0.221, y: 0.067, title: 'the lanterns', note: 'Two paper lanterns became three.', patch: [{ sel: '#s8-lantern3', attr: 'style', to: 'display:inline' }] },
     { id: 'S8-K05', kind: 'COLOR', x: 0.434, y: 0.327, title: 'the paint drip', note: 'The drip from the tap changed from red to blue.', patch: [{ sel: '#s8-paint-drip', attr: 'fill', to: C.blue }, { sel: '#s8-paint-drop', attr: 'fill', to: C.blue }] },
     { id: 'S8-K06', kind: 'CONTENT', x: 0.095, y: 0.327, title: 'the teddy’s eyes', note: 'Two button eyes became one.', patch: [{ sel: '#s8-bear-a', attr: 'style', to: 'display:none' }, { sel: '#s8-bear-b', attr: 'style', to: 'display:inline' }] },
     { id: 'S8-K07', kind: 'COLOR', x: 0.658, y: 0.43, title: 'the robot', note: 'The grey robot turned purple.', patch: [{ sel: '#s8-robot-a', attr: 'style', to: 'display:none' }, { sel: '#s8-robot-b', attr: 'style', to: 'display:inline' }] },
     { id: 'S8-K08', kind: 'CONTENT', x: 0.092, y: 0.565, title: 'the toy car', note: 'The car lost a wheel: four became three.', patch: [{ sel: '#s8-wheels-a', attr: 'style', to: 'display:none' }, { sel: '#s8-wheels-b', attr: 'style', to: 'display:inline' }] },
     { id: 'S8-K09', kind: 'CONTENT', x: 0.746, y: 0.404, title: 'the block tower', note: 'Five blocks became four.', patch: [{ sel: '#s8-block-top', attr: 'style', to: 'display:none' }] },
     { id: 'S8-K10', kind: 'SHAPE', x: 0.163, y: 0.80, title: 'the gift ribbon', note: 'The crossed ribbon became a curly bow.', patch: [{ sel: '#s8-gift-a', attr: 'style', to: 'display:none' }, { sel: '#s8-gift-b', attr: 'style', to: 'display:inline' }] },
-    { id: 'S8-K11', kind: 'CONTENT', x: 0.435, y: 0.783, title: 'the drum', note: 'One drumstick became two.', patch: [{ sel: '#s8-stick-2', attr: 'style', to: 'display:none' }] },
+    { id: 'S8-K11', kind: 'CONTENT', x: 0.435, y: 0.783, title: 'the drum', note: 'One drumstick became two.', patch: [{ sel: '#s8-stick-2', attr: 'style', to: 'display:inline' }] },
     { id: 'S8-K12', kind: 'MISSING', x: 0.77, y: 0.773, title: 'the rocking horse', note: 'The horse’s tail is gone.', patch: [{ sel: '#s8-horse-tail', attr: 'style', to: 'display:none' }] },
     { id: 'S8-K13', kind: 'SHAPE', x: 0.929, y: 0.35, title: 'the ball', note: 'The plain ball on the shelf now has a star on it.', patch: [{ sel: '#s8-ball-star', attr: 'style', to: 'display:inline' }] },
   ],
